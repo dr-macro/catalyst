@@ -1,0 +1,1979 @@
+{
+  "label": "iran_gulf_standoff",
+  "as_of": "2026-12-07",
+  "model": "gpt-5-mini",
+  "generated_at": "2026-12-08T08:34:28",
+  "system_description": {
+    "narrative_title": "Escalating Gulf hostilities: attacks on shipping and aircraft near Hormuz",
+    "narrative_summary": "A linked set of maritime and aerial incidents — including a US F-16 downing, attacks on tankers and tugboats in/near the Strait of Hormuz, and Houthi strikes on Saudi targets — is driving a short-term security shock across the Gulf. As an open system, the episode consists of flows (intelligence, military strikes, shipping traffic, oil exports), stocks (naval and air assets, commercial tankers, chokepoint infrastructure), and feedbacks (retaliatory strikes, claims/counterclaims, economic pressure) exchanging with global markets, diplomacy, and proxy actors. The system’s boundary is permeable: actions by state and non-state actors propagate through shipping routes, financial channels, and media narratives, producing cascading operational and market effects.",
+    "scope": "Maritime and aerial security in the Gulf and adjacent waters (Strait of Hormuz, Gulf of Oman, UAE waters); involved actors and assets (Iranian military, US military, Houthi forces, Saudi and UAE forces, commercial tankers, tugboats, military aircraft, mercenaries); processes (blockade enforcement, mining/attacks on shipping, drone/ballistic strikes, rescue and ISR operations, regional financial/logistics links, media and claim-making).",
+    "super_system": "Global energy markets and the international security order (trade flows, insurance, global commodity prices, great-power diplomacy).",
+    "adjacent_subsystems": [
+      "Global oil shipping and insurance markets",
+      "Regional proxy conflicts (Yemen/Houthi and Iran-backed networks)",
+      "Gulf states' finance and logistical networks (UAE/Saudi transshipment, banking)",
+      "US and allied military posture and rules-of-engagement"
+    ],
+    "evidence_headlines": [
+      "US F-16 fighter jet goes down near Iran, Trump says pilot 'in great shape'",
+      "Iran Is Now Attacking the Fleet of Tugboats Keeping Hormuz Open",
+      "Iran says four oil tankers hit mines, caught fire in Strait of Hormuz",
+      "Tanker struck by unidentified projectile off UAE's Fujairah, UKMTO says",
+      "Riyadh's Faisaliah Tower struck by drone in Houthi attack"
+    ]
+  },
+  "variables": [
+    {
+      "id": "shipping_traffic_rate",
+      "name": "Shipping traffic rate",
+      "description": "Rate of commercial vessel transits through the maritime chokepoint per unit time.",
+      "kind": "flow",
+      "ontology_type": "process",
+      "layer": "core"
+    },
+    {
+      "id": "aerial_traffic_rate",
+      "name": "Aerial traffic rate",
+      "description": "Rate of aircraft transits (commercial and military) through the regional airspace per unit time.",
+      "kind": "flow",
+      "ontology_type": "process",
+      "layer": "core"
+    },
+    {
+      "id": "military_asset_stock",
+      "name": "Military asset stock",
+      "description": "Aggregate available capacity of naval and air combat, patrol, and support assets deployed or deployable to the region.",
+      "kind": "stock",
+      "ontology_type": "state",
+      "layer": "core"
+    },
+    {
+      "id": "maritime_incident_rate",
+      "name": "Maritime incident rate",
+      "description": "Frequency of hostile maritime events (attacks, mines, interdictions, harassment) affecting vessels in the area.",
+      "kind": "flow",
+      "ontology_type": "process",
+      "layer": "core"
+    },
+    {
+      "id": "aerial_incident_rate",
+      "name": "Aerial incident rate",
+      "description": "Frequency of hostile aerial events (strikes, shootdowns, drone attacks, interceptions) in the regional airspace.",
+      "kind": "flow",
+      "ontology_type": "process",
+      "layer": "core"
+    },
+    {
+      "id": "isr_rescue_capacity",
+      "name": "ISR & rescue capacity",
+      "description": "Operational capability level for intelligence, surveillance, reconnaissance, and search-and-rescue activities in the theatre.",
+      "kind": "stock",
+      "ontology_type": "state",
+      "layer": "core"
+    },
+    {
+      "id": "oil_export_volume",
+      "name": "Oil export volume",
+      "description": "Rate of hydrocarbon cargoes transiting the region toward global markets per unit time.",
+      "kind": "flow",
+      "ontology_type": "process",
+      "layer": "core"
+    },
+    {
+      "id": "insurance_premium_level",
+      "name": "Insurance premium level",
+      "description": "Prevailing insurance and war-risk premium levels applied to maritime and aerial transits in the region.",
+      "kind": "environment",
+      "ontology_type": "state",
+      "layer": "core"
+    },
+    {
+      "id": "logistic_cost_index",
+      "name": "Logistics cost index",
+      "description": "Aggregated costs of shipping, rerouting, port services, and supply-chain adjustments driven by regional insecurity.",
+      "kind": "environment",
+      "ontology_type": "state",
+      "layer": "core"
+    },
+    {
+      "id": "retaliatory_action_rate",
+      "name": "Retaliatory action rate",
+      "description": "Tempo of reciprocal kinetic or hostile actions taken in response to prior attacks or incidents.",
+      "kind": "flow",
+      "ontology_type": "process",
+      "layer": "core"
+    },
+    {
+      "id": "diplomatic_engagement",
+      "name": "Diplomatic engagement intensity",
+      "description": "Intensity and frequency of diplomatic, deconfliction, and mediation activities addressing the security episode.",
+      "kind": "driver",
+      "ontology_type": "process",
+      "layer": "core"
+    },
+    {
+      "id": "media_claims_volume",
+      "name": "Media and claims volume",
+      "description": "Volume and prominence of public claims, counterclaims, attributions, and narrative framing in media and official statements.",
+      "kind": "perception",
+      "ontology_type": "state",
+      "layer": "core"
+    },
+    {
+      "id": "market_sensitivity_index",
+      "name": "Market sensitivity index",
+      "description": "Degree to which global commodity and financial markets react to changes in regional security conditions.",
+      "kind": "environment",
+      "ontology_type": "state",
+      "layer": "core"
+    },
+    {
+      "id": "proxy_actor_activity",
+      "name": "Proxy actor activity level",
+      "description": "Operational tempo and scale of non-state or proxy force actions and deployments affecting the security environment.",
+      "kind": "driver",
+      "ontology_type": "process",
+      "layer": "core"
+    },
+    {
+      "id": "chokepoint_vulnerability",
+      "name": "Chokepoint vulnerability",
+      "description": "Physical and operational susceptibility of navigation channels, berths, and support infrastructure to disruption or damage.",
+      "kind": "stock",
+      "ontology_type": "state",
+      "layer": "core"
+    },
+    {
+      "id": "tanker_availability",
+      "name": "Tanker availability",
+      "description": "Share or number of commercial tankers willing and able to operate transits through the region under prevailing conditions.",
+      "kind": "stock",
+      "ontology_type": "state",
+      "layer": "core"
+    }
+  ],
+  "var_ids": [
+    "shipping_traffic_rate",
+    "aerial_traffic_rate",
+    "military_asset_stock",
+    "maritime_incident_rate",
+    "aerial_incident_rate",
+    "isr_rescue_capacity",
+    "oil_export_volume",
+    "insurance_premium_level",
+    "logistic_cost_index",
+    "retaliatory_action_rate",
+    "diplomatic_engagement",
+    "media_claims_volume",
+    "market_sensitivity_index",
+    "proxy_actor_activity",
+    "chokepoint_vulnerability",
+    "tanker_availability"
+  ],
+  "var_names": {
+    "shipping_traffic_rate": "Shipping traffic rate",
+    "aerial_traffic_rate": "Aerial traffic rate",
+    "military_asset_stock": "Military asset stock",
+    "maritime_incident_rate": "Maritime incident rate",
+    "aerial_incident_rate": "Aerial incident rate",
+    "isr_rescue_capacity": "ISR & rescue capacity",
+    "oil_export_volume": "Oil export volume",
+    "insurance_premium_level": "Insurance premium level",
+    "logistic_cost_index": "Logistics cost index",
+    "retaliatory_action_rate": "Retaliatory action rate",
+    "diplomatic_engagement": "Diplomatic engagement intensity",
+    "media_claims_volume": "Media and claims volume",
+    "market_sensitivity_index": "Market sensitivity index",
+    "proxy_actor_activity": "Proxy actor activity level",
+    "chokepoint_vulnerability": "Chokepoint vulnerability",
+    "tanker_availability": "Tanker availability"
+  },
+  "impact_matrix": {
+    "shipping_traffic_rate": {
+      "shipping_traffic_rate": 0,
+      "aerial_traffic_rate": 0,
+      "military_asset_stock": 0,
+      "maritime_incident_rate": 1,
+      "aerial_incident_rate": 0,
+      "isr_rescue_capacity": 0,
+      "oil_export_volume": 1,
+      "insurance_premium_level": 1,
+      "logistic_cost_index": 0,
+      "retaliatory_action_rate": 0,
+      "diplomatic_engagement": 0,
+      "media_claims_volume": 0,
+      "market_sensitivity_index": 0,
+      "proxy_actor_activity": 0,
+      "chokepoint_vulnerability": 0,
+      "tanker_availability": 0
+    },
+    "aerial_traffic_rate": {
+      "shipping_traffic_rate": 0,
+      "aerial_traffic_rate": 0,
+      "military_asset_stock": 0,
+      "maritime_incident_rate": 0,
+      "aerial_incident_rate": 1,
+      "isr_rescue_capacity": 1,
+      "oil_export_volume": 0,
+      "insurance_premium_level": 0,
+      "logistic_cost_index": 0,
+      "retaliatory_action_rate": 0,
+      "diplomatic_engagement": 0,
+      "media_claims_volume": 0,
+      "market_sensitivity_index": 0,
+      "proxy_actor_activity": 0,
+      "chokepoint_vulnerability": 0,
+      "tanker_availability": 0
+    },
+    "military_asset_stock": {
+      "shipping_traffic_rate": 2,
+      "aerial_traffic_rate": 2,
+      "military_asset_stock": 0,
+      "maritime_incident_rate": 3,
+      "aerial_incident_rate": 3,
+      "isr_rescue_capacity": 3,
+      "oil_export_volume": 2,
+      "insurance_premium_level": 2,
+      "logistic_cost_index": 1,
+      "retaliatory_action_rate": 2,
+      "diplomatic_engagement": 2,
+      "media_claims_volume": 2,
+      "market_sensitivity_index": 2,
+      "proxy_actor_activity": 2,
+      "chokepoint_vulnerability": 2,
+      "tanker_availability": 2
+    },
+    "maritime_incident_rate": {
+      "shipping_traffic_rate": 3,
+      "aerial_traffic_rate": 1,
+      "military_asset_stock": 3,
+      "maritime_incident_rate": 0,
+      "aerial_incident_rate": 1,
+      "isr_rescue_capacity": 3,
+      "oil_export_volume": 3,
+      "insurance_premium_level": 3,
+      "logistic_cost_index": 3,
+      "retaliatory_action_rate": 3,
+      "diplomatic_engagement": 3,
+      "media_claims_volume": 3,
+      "market_sensitivity_index": 3,
+      "proxy_actor_activity": 2,
+      "chokepoint_vulnerability": 2,
+      "tanker_availability": 3
+    },
+    "aerial_incident_rate": {
+      "shipping_traffic_rate": 1,
+      "aerial_traffic_rate": 3,
+      "military_asset_stock": 3,
+      "maritime_incident_rate": 1,
+      "aerial_incident_rate": 0,
+      "isr_rescue_capacity": 3,
+      "oil_export_volume": 2,
+      "insurance_premium_level": 3,
+      "logistic_cost_index": 2,
+      "retaliatory_action_rate": 3,
+      "diplomatic_engagement": 3,
+      "media_claims_volume": 3,
+      "market_sensitivity_index": 2,
+      "proxy_actor_activity": 1,
+      "chokepoint_vulnerability": 1,
+      "tanker_availability": 1
+    },
+    "isr_rescue_capacity": {
+      "shipping_traffic_rate": 2,
+      "aerial_traffic_rate": 2,
+      "military_asset_stock": 1,
+      "maritime_incident_rate": 2,
+      "aerial_incident_rate": 2,
+      "isr_rescue_capacity": 0,
+      "oil_export_volume": 2,
+      "insurance_premium_level": 1,
+      "logistic_cost_index": 1,
+      "retaliatory_action_rate": 1,
+      "diplomatic_engagement": 1,
+      "media_claims_volume": 1,
+      "market_sensitivity_index": 1,
+      "proxy_actor_activity": 2,
+      "chokepoint_vulnerability": 2,
+      "tanker_availability": 2
+    },
+    "oil_export_volume": {
+      "shipping_traffic_rate": 3,
+      "aerial_traffic_rate": 0,
+      "military_asset_stock": 2,
+      "maritime_incident_rate": 2,
+      "aerial_incident_rate": 1,
+      "isr_rescue_capacity": 1,
+      "oil_export_volume": 0,
+      "insurance_premium_level": 1,
+      "logistic_cost_index": 0,
+      "retaliatory_action_rate": 1,
+      "diplomatic_engagement": 1,
+      "media_claims_volume": 1,
+      "market_sensitivity_index": 3,
+      "proxy_actor_activity": 1,
+      "chokepoint_vulnerability": 2,
+      "tanker_availability": 2
+    },
+    "insurance_premium_level": {
+      "shipping_traffic_rate": 3,
+      "aerial_traffic_rate": 1,
+      "military_asset_stock": 1,
+      "maritime_incident_rate": 0,
+      "aerial_incident_rate": 0,
+      "isr_rescue_capacity": 0,
+      "oil_export_volume": 2,
+      "insurance_premium_level": 0,
+      "logistic_cost_index": 3,
+      "retaliatory_action_rate": 0,
+      "diplomatic_engagement": 1,
+      "media_claims_volume": 1,
+      "market_sensitivity_index": 2,
+      "proxy_actor_activity": 0,
+      "chokepoint_vulnerability": 0,
+      "tanker_availability": 3
+    },
+    "logistic_cost_index": {
+      "shipping_traffic_rate": 2,
+      "aerial_traffic_rate": 1,
+      "military_asset_stock": 1,
+      "maritime_incident_rate": 0,
+      "aerial_incident_rate": 0,
+      "isr_rescue_capacity": 1,
+      "oil_export_volume": 2,
+      "insurance_premium_level": 0,
+      "logistic_cost_index": 0,
+      "retaliatory_action_rate": 0,
+      "diplomatic_engagement": 1,
+      "media_claims_volume": 1,
+      "market_sensitivity_index": 2,
+      "proxy_actor_activity": 0,
+      "chokepoint_vulnerability": 0,
+      "tanker_availability": 1
+    },
+    "retaliatory_action_rate": {
+      "shipping_traffic_rate": 3,
+      "aerial_traffic_rate": 3,
+      "military_asset_stock": 3,
+      "maritime_incident_rate": 3,
+      "aerial_incident_rate": 3,
+      "isr_rescue_capacity": 3,
+      "oil_export_volume": 3,
+      "insurance_premium_level": 3,
+      "logistic_cost_index": 3,
+      "retaliatory_action_rate": 0,
+      "diplomatic_engagement": 3,
+      "media_claims_volume": 3,
+      "market_sensitivity_index": 3,
+      "proxy_actor_activity": 3,
+      "chokepoint_vulnerability": 2,
+      "tanker_availability": 3
+    },
+    "diplomatic_engagement": {
+      "shipping_traffic_rate": 2,
+      "aerial_traffic_rate": 2,
+      "military_asset_stock": 2,
+      "maritime_incident_rate": 2,
+      "aerial_incident_rate": 2,
+      "isr_rescue_capacity": 1,
+      "oil_export_volume": 2,
+      "insurance_premium_level": 2,
+      "logistic_cost_index": 1,
+      "retaliatory_action_rate": 2,
+      "diplomatic_engagement": 0,
+      "media_claims_volume": 1,
+      "market_sensitivity_index": 2,
+      "proxy_actor_activity": 1,
+      "chokepoint_vulnerability": 1,
+      "tanker_availability": 2
+    },
+    "media_claims_volume": {
+      "shipping_traffic_rate": 1,
+      "aerial_traffic_rate": 1,
+      "military_asset_stock": 1,
+      "maritime_incident_rate": 0,
+      "aerial_incident_rate": 0,
+      "isr_rescue_capacity": 1,
+      "oil_export_volume": 1,
+      "insurance_premium_level": 1,
+      "logistic_cost_index": 1,
+      "retaliatory_action_rate": 1,
+      "diplomatic_engagement": 2,
+      "media_claims_volume": 0,
+      "market_sensitivity_index": 2,
+      "proxy_actor_activity": 1,
+      "chokepoint_vulnerability": 1,
+      "tanker_availability": 1
+    },
+    "market_sensitivity_index": {
+      "shipping_traffic_rate": 0,
+      "aerial_traffic_rate": 0,
+      "military_asset_stock": 0,
+      "maritime_incident_rate": 0,
+      "aerial_incident_rate": 0,
+      "isr_rescue_capacity": 0,
+      "oil_export_volume": 0,
+      "insurance_premium_level": 0,
+      "logistic_cost_index": 0,
+      "retaliatory_action_rate": 0,
+      "diplomatic_engagement": 1,
+      "media_claims_volume": 1,
+      "market_sensitivity_index": 0,
+      "proxy_actor_activity": 0,
+      "chokepoint_vulnerability": 0,
+      "tanker_availability": 0
+    },
+    "proxy_actor_activity": {
+      "shipping_traffic_rate": 3,
+      "aerial_traffic_rate": 2,
+      "military_asset_stock": 2,
+      "maritime_incident_rate": 3,
+      "aerial_incident_rate": 2,
+      "isr_rescue_capacity": 2,
+      "oil_export_volume": 3,
+      "insurance_premium_level": 3,
+      "logistic_cost_index": 3,
+      "retaliatory_action_rate": 3,
+      "diplomatic_engagement": 2,
+      "media_claims_volume": 2,
+      "market_sensitivity_index": 2,
+      "proxy_actor_activity": 0,
+      "chokepoint_vulnerability": 2,
+      "tanker_availability": 3
+    },
+    "chokepoint_vulnerability": {
+      "shipping_traffic_rate": 3,
+      "aerial_traffic_rate": 0,
+      "military_asset_stock": 2,
+      "maritime_incident_rate": 3,
+      "aerial_incident_rate": 1,
+      "isr_rescue_capacity": 2,
+      "oil_export_volume": 3,
+      "insurance_premium_level": 3,
+      "logistic_cost_index": 3,
+      "retaliatory_action_rate": 1,
+      "diplomatic_engagement": 2,
+      "media_claims_volume": 1,
+      "market_sensitivity_index": 2,
+      "proxy_actor_activity": 2,
+      "chokepoint_vulnerability": 0,
+      "tanker_availability": 3
+    },
+    "tanker_availability": {
+      "shipping_traffic_rate": 3,
+      "aerial_traffic_rate": 0,
+      "military_asset_stock": 0,
+      "maritime_incident_rate": 0,
+      "aerial_incident_rate": 0,
+      "isr_rescue_capacity": 0,
+      "oil_export_volume": 3,
+      "insurance_premium_level": 3,
+      "logistic_cost_index": 3,
+      "retaliatory_action_rate": 0,
+      "diplomatic_engagement": 1,
+      "media_claims_volume": 1,
+      "market_sensitivity_index": 3,
+      "proxy_actor_activity": 0,
+      "chokepoint_vulnerability": 0,
+      "tanker_availability": 0
+    }
+  },
+  "AS": {
+    "shipping_traffic_rate": 3,
+    "aerial_traffic_rate": 2,
+    "military_asset_stock": 32,
+    "maritime_incident_rate": 39,
+    "aerial_incident_rate": 32,
+    "isr_rescue_capacity": 23,
+    "oil_export_volume": 21,
+    "insurance_premium_level": 17,
+    "logistic_cost_index": 12,
+    "retaliatory_action_rate": 44,
+    "diplomatic_engagement": 25,
+    "media_claims_volume": 15,
+    "market_sensitivity_index": 2,
+    "proxy_actor_activity": 37,
+    "chokepoint_vulnerability": 31,
+    "tanker_availability": 17
+  },
+  "PS": {
+    "shipping_traffic_rate": 31,
+    "aerial_traffic_rate": 18,
+    "military_asset_stock": 21,
+    "maritime_incident_rate": 20,
+    "aerial_incident_rate": 16,
+    "isr_rescue_capacity": 21,
+    "oil_export_volume": 29,
+    "insurance_premium_level": 26,
+    "logistic_cost_index": 24,
+    "retaliatory_action_rate": 17,
+    "diplomatic_engagement": 23,
+    "media_claims_volume": 21,
+    "market_sensitivity_index": 29,
+    "proxy_actor_activity": 15,
+    "chokepoint_vulnerability": 15,
+    "tanker_availability": 26
+  },
+  "med_AS": 22.0,
+  "med_PS": 21.0,
+  "roles": [
+    {
+      "variable": "maritime_incident_rate",
+      "name": "Maritime incident rate",
+      "AS": 39,
+      "PS": 20,
+      "Q=AS/PS": 1.95,
+      "P=AS*PS": 780,
+      "role": "active (lever)"
+    },
+    {
+      "variable": "retaliatory_action_rate",
+      "name": "Retaliatory action rate",
+      "AS": 44,
+      "PS": 17,
+      "Q=AS/PS": 2.59,
+      "P=AS*PS": 748,
+      "role": "active (lever)"
+    },
+    {
+      "variable": "military_asset_stock",
+      "name": "Military asset stock",
+      "AS": 32,
+      "PS": 21,
+      "Q=AS/PS": 1.52,
+      "P=AS*PS": 672,
+      "role": "critical (risk)"
+    },
+    {
+      "variable": "oil_export_volume",
+      "name": "Oil export volume",
+      "AS": 21,
+      "PS": 29,
+      "Q=AS/PS": 0.72,
+      "P=AS*PS": 609,
+      "role": "reactive (sensor)"
+    },
+    {
+      "variable": "diplomatic_engagement",
+      "name": "Diplomatic engagement intensity",
+      "AS": 25,
+      "PS": 23,
+      "Q=AS/PS": 1.09,
+      "P=AS*PS": 575,
+      "role": "critical (risk)"
+    },
+    {
+      "variable": "proxy_actor_activity",
+      "name": "Proxy actor activity level",
+      "AS": 37,
+      "PS": 15,
+      "Q=AS/PS": 2.47,
+      "P=AS*PS": 555,
+      "role": "active (lever)"
+    },
+    {
+      "variable": "aerial_incident_rate",
+      "name": "Aerial incident rate",
+      "AS": 32,
+      "PS": 16,
+      "Q=AS/PS": 2.0,
+      "P=AS*PS": 512,
+      "role": "active (lever)"
+    },
+    {
+      "variable": "isr_rescue_capacity",
+      "name": "ISR & rescue capacity",
+      "AS": 23,
+      "PS": 21,
+      "Q=AS/PS": 1.1,
+      "P=AS*PS": 483,
+      "role": "critical (risk)"
+    },
+    {
+      "variable": "chokepoint_vulnerability",
+      "name": "Chokepoint vulnerability",
+      "AS": 31,
+      "PS": 15,
+      "Q=AS/PS": 2.07,
+      "P=AS*PS": 465,
+      "role": "active (lever)"
+    },
+    {
+      "variable": "tanker_availability",
+      "name": "Tanker availability",
+      "AS": 17,
+      "PS": 26,
+      "Q=AS/PS": 0.65,
+      "P=AS*PS": 442,
+      "role": "reactive (sensor)"
+    },
+    {
+      "variable": "insurance_premium_level",
+      "name": "Insurance premium level",
+      "AS": 17,
+      "PS": 26,
+      "Q=AS/PS": 0.65,
+      "P=AS*PS": 442,
+      "role": "reactive (sensor)"
+    },
+    {
+      "variable": "media_claims_volume",
+      "name": "Media and claims volume",
+      "AS": 15,
+      "PS": 21,
+      "Q=AS/PS": 0.71,
+      "P=AS*PS": 315,
+      "role": "reactive (sensor)"
+    },
+    {
+      "variable": "logistic_cost_index",
+      "name": "Logistics cost index",
+      "AS": 12,
+      "PS": 24,
+      "Q=AS/PS": 0.5,
+      "P=AS*PS": 288,
+      "role": "reactive (sensor)"
+    },
+    {
+      "variable": "shipping_traffic_rate",
+      "name": "Shipping traffic rate",
+      "AS": 3,
+      "PS": 31,
+      "Q=AS/PS": 0.1,
+      "P=AS*PS": 93,
+      "role": "reactive (sensor)"
+    },
+    {
+      "variable": "market_sensitivity_index",
+      "name": "Market sensitivity index",
+      "AS": 2,
+      "PS": 29,
+      "Q=AS/PS": 0.07,
+      "P=AS*PS": 58,
+      "role": "reactive (sensor)"
+    },
+    {
+      "variable": "aerial_traffic_rate",
+      "name": "Aerial traffic rate",
+      "AS": 2,
+      "PS": 18,
+      "Q=AS/PS": 0.11,
+      "P=AS*PS": 36,
+      "role": "buffering (inert)"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "shipping_traffic_rate",
+        "name": "Shipping traffic rate",
+        "kind": "flow",
+        "AS": 3,
+        "PS": 31
+      },
+      {
+        "id": "aerial_traffic_rate",
+        "name": "Aerial traffic rate",
+        "kind": "flow",
+        "AS": 2,
+        "PS": 18
+      },
+      {
+        "id": "military_asset_stock",
+        "name": "Military asset stock",
+        "kind": "stock",
+        "AS": 32,
+        "PS": 21
+      },
+      {
+        "id": "maritime_incident_rate",
+        "name": "Maritime incident rate",
+        "kind": "flow",
+        "AS": 39,
+        "PS": 20
+      },
+      {
+        "id": "aerial_incident_rate",
+        "name": "Aerial incident rate",
+        "kind": "flow",
+        "AS": 32,
+        "PS": 16
+      },
+      {
+        "id": "isr_rescue_capacity",
+        "name": "ISR & rescue capacity",
+        "kind": "stock",
+        "AS": 23,
+        "PS": 21
+      },
+      {
+        "id": "oil_export_volume",
+        "name": "Oil export volume",
+        "kind": "flow",
+        "AS": 21,
+        "PS": 29
+      },
+      {
+        "id": "insurance_premium_level",
+        "name": "Insurance premium level",
+        "kind": "environment",
+        "AS": 17,
+        "PS": 26
+      },
+      {
+        "id": "logistic_cost_index",
+        "name": "Logistics cost index",
+        "kind": "environment",
+        "AS": 12,
+        "PS": 24
+      },
+      {
+        "id": "retaliatory_action_rate",
+        "name": "Retaliatory action rate",
+        "kind": "flow",
+        "AS": 44,
+        "PS": 17
+      },
+      {
+        "id": "diplomatic_engagement",
+        "name": "Diplomatic engagement intensity",
+        "kind": "driver",
+        "AS": 25,
+        "PS": 23
+      },
+      {
+        "id": "media_claims_volume",
+        "name": "Media and claims volume",
+        "kind": "perception",
+        "AS": 15,
+        "PS": 21
+      },
+      {
+        "id": "market_sensitivity_index",
+        "name": "Market sensitivity index",
+        "kind": "environment",
+        "AS": 2,
+        "PS": 29
+      },
+      {
+        "id": "proxy_actor_activity",
+        "name": "Proxy actor activity level",
+        "kind": "driver",
+        "AS": 37,
+        "PS": 15
+      },
+      {
+        "id": "chokepoint_vulnerability",
+        "name": "Chokepoint vulnerability",
+        "kind": "stock",
+        "AS": 31,
+        "PS": 15
+      },
+      {
+        "id": "tanker_availability",
+        "name": "Tanker availability",
+        "kind": "stock",
+        "AS": 17,
+        "PS": 26
+      }
+    ],
+    "edges": [
+      {
+        "source": "military_asset_stock",
+        "target": "shipping_traffic_rate",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "aerial_traffic_rate",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "maritime_incident_rate",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "aerial_incident_rate",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "isr_rescue_capacity",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "oil_export_volume",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "insurance_premium_level",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "retaliatory_action_rate",
+        "strength": 2,
+        "sign": "?"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "diplomatic_engagement",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "media_claims_volume",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "market_sensitivity_index",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "proxy_actor_activity",
+        "strength": 2,
+        "sign": "?"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "chokepoint_vulnerability",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "military_asset_stock",
+        "target": "tanker_availability",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "shipping_traffic_rate",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "military_asset_stock",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "isr_rescue_capacity",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "oil_export_volume",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "insurance_premium_level",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "logistic_cost_index",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "retaliatory_action_rate",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "diplomatic_engagement",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "media_claims_volume",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "market_sensitivity_index",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "proxy_actor_activity",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "chokepoint_vulnerability",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "maritime_incident_rate",
+        "target": "tanker_availability",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "aerial_traffic_rate",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "military_asset_stock",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "isr_rescue_capacity",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "oil_export_volume",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "insurance_premium_level",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "logistic_cost_index",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "retaliatory_action_rate",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "diplomatic_engagement",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "media_claims_volume",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "aerial_incident_rate",
+        "target": "market_sensitivity_index",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "isr_rescue_capacity",
+        "target": "shipping_traffic_rate",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "isr_rescue_capacity",
+        "target": "aerial_traffic_rate",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "isr_rescue_capacity",
+        "target": "maritime_incident_rate",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "isr_rescue_capacity",
+        "target": "aerial_incident_rate",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "isr_rescue_capacity",
+        "target": "oil_export_volume",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "isr_rescue_capacity",
+        "target": "proxy_actor_activity",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "isr_rescue_capacity",
+        "target": "chokepoint_vulnerability",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "isr_rescue_capacity",
+        "target": "tanker_availability",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "oil_export_volume",
+        "target": "shipping_traffic_rate",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "oil_export_volume",
+        "target": "military_asset_stock",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "oil_export_volume",
+        "target": "maritime_incident_rate",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "oil_export_volume",
+        "target": "market_sensitivity_index",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "oil_export_volume",
+        "target": "chokepoint_vulnerability",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "oil_export_volume",
+        "target": "tanker_availability",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "insurance_premium_level",
+        "target": "shipping_traffic_rate",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "insurance_premium_level",
+        "target": "oil_export_volume",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "insurance_premium_level",
+        "target": "logistic_cost_index",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "insurance_premium_level",
+        "target": "market_sensitivity_index",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "insurance_premium_level",
+        "target": "tanker_availability",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "logistic_cost_index",
+        "target": "shipping_traffic_rate",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "logistic_cost_index",
+        "target": "oil_export_volume",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "logistic_cost_index",
+        "target": "market_sensitivity_index",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "shipping_traffic_rate",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "aerial_traffic_rate",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "military_asset_stock",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "maritime_incident_rate",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "aerial_incident_rate",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "isr_rescue_capacity",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "oil_export_volume",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "insurance_premium_level",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "logistic_cost_index",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "diplomatic_engagement",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "media_claims_volume",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "market_sensitivity_index",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "proxy_actor_activity",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "chokepoint_vulnerability",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "retaliatory_action_rate",
+        "target": "tanker_availability",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "shipping_traffic_rate",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "aerial_traffic_rate",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "military_asset_stock",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "maritime_incident_rate",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "aerial_incident_rate",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "oil_export_volume",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "insurance_premium_level",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "retaliatory_action_rate",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "market_sensitivity_index",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "diplomatic_engagement",
+        "target": "tanker_availability",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "media_claims_volume",
+        "target": "diplomatic_engagement",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "media_claims_volume",
+        "target": "market_sensitivity_index",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "shipping_traffic_rate",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "aerial_traffic_rate",
+        "strength": 2,
+        "sign": "-"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "military_asset_stock",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "maritime_incident_rate",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "aerial_incident_rate",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "isr_rescue_capacity",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "oil_export_volume",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "insurance_premium_level",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "logistic_cost_index",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "retaliatory_action_rate",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "diplomatic_engagement",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "media_claims_volume",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "market_sensitivity_index",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "chokepoint_vulnerability",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "proxy_actor_activity",
+        "target": "tanker_availability",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "shipping_traffic_rate",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "military_asset_stock",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "maritime_incident_rate",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "isr_rescue_capacity",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "oil_export_volume",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "insurance_premium_level",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "logistic_cost_index",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "diplomatic_engagement",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "market_sensitivity_index",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "proxy_actor_activity",
+        "strength": 2,
+        "sign": "+"
+      },
+      {
+        "source": "chokepoint_vulnerability",
+        "target": "tanker_availability",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "tanker_availability",
+        "target": "shipping_traffic_rate",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "tanker_availability",
+        "target": "oil_export_volume",
+        "strength": 3,
+        "sign": "+"
+      },
+      {
+        "source": "tanker_availability",
+        "target": "insurance_premium_level",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "tanker_availability",
+        "target": "logistic_cost_index",
+        "strength": 3,
+        "sign": "-"
+      },
+      {
+        "source": "tanker_availability",
+        "target": "market_sensitivity_index",
+        "strength": 3,
+        "sign": "-"
+      }
+    ]
+  },
+  "catalysts": [
+    {
+      "id": "continued_maritime_attacks",
+      "title": "Continued attacks on tankers and tugboats",
+      "description": "Ongoing hostile strikes and mine incidents against commercial vessels and tugs in and near the Strait of Hormuz are likely to persist.",
+      "type": "process",
+      "timeline": {
+        "kind": "horizon",
+        "date": null,
+        "start": "2026-12-08",
+        "end": "2027-01-31",
+        "label": "2-8 weeks"
+      },
+      "probability": 0.75,
+      "affected": [
+        {
+          "variable_id": "maritime_incident_rate",
+          "intensity": 3,
+          "sign": "+"
+        },
+        {
+          "variable_id": "tanker_availability",
+          "intensity": 2,
+          "sign": "-"
+        },
+        {
+          "variable_id": "oil_export_volume",
+          "intensity": 2,
+          "sign": "-"
+        },
+        {
+          "variable_id": "insurance_premium_level",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "shipping_traffic_rate",
+          "intensity": 2,
+          "sign": "-"
+        },
+        {
+          "variable_id": "chokepoint_vulnerability",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "retaliatory_action_rate",
+          "intensity": 2,
+          "sign": "+"
+        }
+      ],
+      "rationale": "\"Iran says four oil tankers hit mines\"; \"Iran Is Now Attacking the Fleet of Tugboats Keeping Hormuz Open\""
+    },
+    {
+      "id": "aerial_incident_spike",
+      "title": "Spike in drone/aircraft incidents",
+      "description": "Following the downing of a US F-16 and related activity, expect increased aerial engagements, drone attacks, and shootdowns in the theatre.",
+      "type": "process",
+      "timeline": {
+        "kind": "horizon",
+        "date": null,
+        "start": "2026-12-08",
+        "end": "2027-01-15",
+        "label": "1-6 weeks"
+      },
+      "probability": 0.65,
+      "affected": [
+        {
+          "variable_id": "aerial_incident_rate",
+          "intensity": 3,
+          "sign": "+"
+        },
+        {
+          "variable_id": "aerial_traffic_rate",
+          "intensity": 2,
+          "sign": "-"
+        },
+        {
+          "variable_id": "military_asset_stock",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "isr_rescue_capacity",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "insurance_premium_level",
+          "intensity": 1,
+          "sign": "+"
+        },
+        {
+          "variable_id": "retaliatory_action_rate",
+          "intensity": 2,
+          "sign": "+"
+        }
+      ],
+      "rationale": "\"US F-16 fighter jet goes down near Iran\"; \"U.S. Says Friendly Fire Brought Down F-16\""
+    },
+    {
+      "id": "coalition_naval_escort_deploy",
+      "title": "Coalition naval escorts and task-force deployments",
+      "description": "US and partner navies likely increase escorts, patrols and protective deployments to safeguard transits and respond to attacks.",
+      "type": "process",
+      "timeline": {
+        "kind": "horizon",
+        "date": null,
+        "start": "2026-12-08",
+        "end": "2026-12-31",
+        "label": "by end of month"
+      },
+      "probability": 0.7,
+      "affected": [
+        {
+          "variable_id": "military_asset_stock",
+          "intensity": 3,
+          "sign": "+"
+        },
+        {
+          "variable_id": "isr_rescue_capacity",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "maritime_incident_rate",
+          "intensity": 1,
+          "sign": "?"
+        },
+        {
+          "variable_id": "shipping_traffic_rate",
+          "intensity": 1,
+          "sign": "+"
+        },
+        {
+          "variable_id": "retaliatory_action_rate",
+          "intensity": 2,
+          "sign": "+"
+        }
+      ],
+      "rationale": "\"US pilot rescued\"; \"U.S. says it disabled tanker trying to run Iran blockade\"; multiple tanker attacks"
+    },
+    {
+      "id": "stalled_hormuz_talks",
+      "title": "Hormuz talks remain stalled",
+      "description": "Diplomatic efforts over channel access and incidents are likely to remain stalled, reducing deconfliction and formal engagement.",
+      "type": "process",
+      "timeline": {
+        "kind": "horizon",
+        "date": null,
+        "start": "2026-12-08",
+        "end": "2027-01-31",
+        "label": "2-8 weeks"
+      },
+      "probability": 0.8,
+      "affected": [
+        {
+          "variable_id": "diplomatic_engagement",
+          "intensity": 3,
+          "sign": "-"
+        },
+        {
+          "variable_id": "media_claims_volume",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "retaliatory_action_rate",
+          "intensity": 1,
+          "sign": "+"
+        },
+        {
+          "variable_id": "market_sensitivity_index",
+          "intensity": 1,
+          "sign": "+"
+        }
+      ],
+      "rationale": "\"U.S. says it disabled tanker... as Hormuz talks stall\""
+    },
+    {
+      "id": "mine_clearing_operations",
+      "title": "Mine-clearing and salvage operations",
+      "description": "Navies and port authorities will likely conduct mine-clearing and salvage to restore safe transits after reported mines and fires.",
+      "type": "process",
+      "timeline": {
+        "kind": "horizon",
+        "date": null,
+        "start": "2026-12-08",
+        "end": "2026-12-22",
+        "label": "1-2 weeks"
+      },
+      "probability": 0.6,
+      "affected": [
+        {
+          "variable_id": "chokepoint_vulnerability",
+          "intensity": 2,
+          "sign": "-"
+        },
+        {
+          "variable_id": "shipping_traffic_rate",
+          "intensity": 1,
+          "sign": "+"
+        },
+        {
+          "variable_id": "oil_export_volume",
+          "intensity": 1,
+          "sign": "+"
+        },
+        {
+          "variable_id": "isr_rescue_capacity",
+          "intensity": 1,
+          "sign": "+"
+        },
+        {
+          "variable_id": "logistic_cost_index",
+          "intensity": 1,
+          "sign": "-"
+        }
+      ],
+      "rationale": "\"Iran says four oil tankers hit mines\"; tankers caught fire off Hormuz"
+    },
+    {
+      "id": "insurance_premium_spike",
+      "title": "War-risk insurance premium spike",
+      "description": "Insurers are likely to raise maritime and war-risk premiums for Gulf transits rapidly in response to vessel attacks and air incidents.",
+      "type": "process",
+      "timeline": {
+        "kind": "horizon",
+        "date": null,
+        "start": "2026-12-08",
+        "end": "2027-01-31",
+        "label": "2-8 weeks"
+      },
+      "probability": 0.85,
+      "affected": [
+        {
+          "variable_id": "insurance_premium_level",
+          "intensity": 3,
+          "sign": "+"
+        },
+        {
+          "variable_id": "logistic_cost_index",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "tanker_availability",
+          "intensity": 2,
+          "sign": "-"
+        },
+        {
+          "variable_id": "oil_export_volume",
+          "intensity": 2,
+          "sign": "-"
+        },
+        {
+          "variable_id": "market_sensitivity_index",
+          "intensity": 1,
+          "sign": "+"
+        }
+      ],
+      "rationale": "\"Tanker struck by unidentified projectile off UAE's Fujairah\"; multiple tanker/mine reports"
+    },
+    {
+      "id": "shipping_rerouting",
+      "title": "Commercial shipping reroutes around Hormuz",
+      "description": "Operators may divert tankers and cargoes to longer, safer routes to avoid the Strait, raising transit times and costs.",
+      "type": "process",
+      "timeline": {
+        "kind": "horizon",
+        "date": null,
+        "start": "2026-12-08",
+        "end": "2027-02-28",
+        "label": "1-12 weeks"
+      },
+      "probability": 0.6,
+      "affected": [
+        {
+          "variable_id": "shipping_traffic_rate",
+          "intensity": 3,
+          "sign": "-"
+        },
+        {
+          "variable_id": "logistic_cost_index",
+          "intensity": 3,
+          "sign": "+"
+        },
+        {
+          "variable_id": "oil_export_volume",
+          "intensity": 2,
+          "sign": "-"
+        },
+        {
+          "variable_id": "tanker_availability",
+          "intensity": 1,
+          "sign": "-"
+        },
+        {
+          "variable_id": "market_sensitivity_index",
+          "intensity": 1,
+          "sign": "+"
+        }
+      ],
+      "rationale": "\"India supertanker among vessels attacked\"; tanker strikes and mine reports encourage rerouting"
+    },
+    {
+      "id": "proxy_actor_escalation",
+      "title": "Proxy (Houthi/others) escalation",
+      "description": "Houthi and other proxy actors may intensify strikes (maritime and aerial) regionally, extending attacks beyond land targets.",
+      "type": "process",
+      "timeline": {
+        "kind": "horizon",
+        "date": null,
+        "start": "2026-12-08",
+        "end": "2027-01-31",
+        "label": "2-8 weeks"
+      },
+      "probability": 0.6,
+      "affected": [
+        {
+          "variable_id": "proxy_actor_activity",
+          "intensity": 3,
+          "sign": "+"
+        },
+        {
+          "variable_id": "aerial_incident_rate",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "maritime_incident_rate",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "retaliatory_action_rate",
+          "intensity": 2,
+          "sign": "+"
+        },
+        {
+          "variable_id": "market_sensitivity_index",
+          "intensity": 1,
+          "sign": "+"
+        }
+      ],
+      "rationale": "\"Houthi drone attack hits Al Faisaliah Tower\"; Saudi-Houthi hostilities weigh on Gulf markets"
+    }
+  ],
+  "catalysts_scored": [
+    {
+      "id": "continued_maritime_attacks",
+      "title": "Continued attacks on tankers and tugboats",
+      "type": "process",
+      "timeline_kind": "horizon",
+      "timeline_label": "2-8 weeks",
+      "date": null,
+      "start": "2026-12-08",
+      "end": "2027-01-31",
+      "probability": 0.75,
+      "impact_score": 383.0,
+      "expected_impact": 287.25,
+      "event_PS": 23.2,
+      "event_AS": 25.533,
+      "n_vars": 7,
+      "affected_ids": "maritime_incident_rate, tanker_availability, oil_export_volume, insurance_premium_level, shipping_traffic_rate, chokepoint_vulnerability, retaliatory_action_rate",
+      "rationale": "\"Iran says four oil tankers hit mines\"; \"Iran Is Now Attacking the Fleet of Tugboats Keeping Hormuz Open\""
+    },
+    {
+      "id": "proxy_actor_escalation",
+      "title": "Proxy (Houthi/others) escalation",
+      "type": "process",
+      "timeline_kind": "horizon",
+      "timeline_label": "2-8 weeks",
+      "date": null,
+      "start": "2026-12-08",
+      "end": "2027-01-31",
+      "probability": 0.6,
+      "impact_score": 343.0,
+      "expected_impact": 205.8,
+      "event_PS": 18.0,
+      "event_AS": 34.3,
+      "n_vars": 5,
+      "affected_ids": "proxy_actor_activity, aerial_incident_rate, maritime_incident_rate, retaliatory_action_rate, market_sensitivity_index",
+      "rationale": "\"Houthi drone attack hits Al Faisaliah Tower\"; Saudi-Houthi hostilities weigh on Gulf markets"
+    },
+    {
+      "id": "aerial_incident_spike",
+      "title": "Spike in drone/aircraft incidents",
+      "type": "process",
+      "timeline_kind": "horizon",
+      "timeline_label": "1-6 weeks",
+      "date": null,
+      "start": "2026-12-08",
+      "end": "2027-01-15",
+      "probability": 0.65,
+      "impact_score": 315.0,
+      "expected_impact": 204.75,
+      "event_PS": 19.0,
+      "event_AS": 26.25,
+      "n_vars": 6,
+      "affected_ids": "aerial_incident_rate, aerial_traffic_rate, military_asset_stock, isr_rescue_capacity, insurance_premium_level, retaliatory_action_rate",
+      "rationale": "\"US F-16 fighter jet goes down near Iran\"; \"U.S. Says Friendly Fire Brought Down F-16\""
+    },
+    {
+      "id": "coalition_naval_escort_deploy",
+      "title": "Coalition naval escorts and task-force deployments",
+      "type": "process",
+      "timeline_kind": "horizon",
+      "timeline_label": "by end of month",
+      "date": null,
+      "start": "2026-12-08",
+      "end": "2026-12-31",
+      "probability": 0.7,
+      "impact_score": 272.0,
+      "expected_impact": 190.4,
+      "event_PS": 21.111,
+      "event_AS": 30.222,
+      "n_vars": 5,
+      "affected_ids": "military_asset_stock, isr_rescue_capacity, maritime_incident_rate, shipping_traffic_rate, retaliatory_action_rate",
+      "rationale": "\"US pilot rescued\"; \"U.S. says it disabled tanker trying to run Iran blockade\"; multiple tanker attacks"
+    },
+    {
+      "id": "insurance_premium_spike",
+      "title": "War-risk insurance premium spike",
+      "type": "process",
+      "timeline_kind": "horizon",
+      "timeline_label": "2-8 weeks",
+      "date": null,
+      "start": "2026-12-08",
+      "end": "2027-01-31",
+      "probability": 0.85,
+      "impact_score": 153.0,
+      "expected_impact": 130.05,
+      "event_PS": 26.5,
+      "event_AS": 15.3,
+      "n_vars": 5,
+      "affected_ids": "insurance_premium_level, logistic_cost_index, tanker_availability, oil_export_volume, market_sensitivity_index",
+      "rationale": "\"Tanker struck by unidentified projectile off UAE's Fujairah\"; multiple tanker/mine reports"
+    },
+    {
+      "id": "stalled_hormuz_talks",
+      "title": "Hormuz talks remain stalled",
+      "type": "process",
+      "timeline_kind": "horizon",
+      "timeline_label": "2-8 weeks",
+      "date": null,
+      "start": "2026-12-08",
+      "end": "2027-01-31",
+      "probability": 0.8,
+      "impact_score": 151.0,
+      "expected_impact": 120.8,
+      "event_PS": 22.429,
+      "event_AS": 21.571,
+      "n_vars": 4,
+      "affected_ids": "diplomatic_engagement, media_claims_volume, retaliatory_action_rate, market_sensitivity_index",
+      "rationale": "\"U.S. says it disabled tanker... as Hormuz talks stall\""
+    },
+    {
+      "id": "mine_clearing_operations",
+      "title": "Mine-clearing and salvage operations",
+      "type": "process",
+      "timeline_kind": "horizon",
+      "timeline_label": "1-2 weeks",
+      "date": null,
+      "start": "2026-12-08",
+      "end": "2026-12-22",
+      "probability": 0.6,
+      "impact_score": 121.0,
+      "expected_impact": 72.6,
+      "event_PS": 22.5,
+      "event_AS": 20.167,
+      "n_vars": 5,
+      "affected_ids": "chokepoint_vulnerability, shipping_traffic_rate, oil_export_volume, isr_rescue_capacity, logistic_cost_index",
+      "rationale": "\"Iran says four oil tankers hit mines\"; tankers caught fire off Hormuz"
+    },
+    {
+      "id": "shipping_rerouting",
+      "title": "Commercial shipping reroutes around Hormuz",
+      "type": "process",
+      "timeline_kind": "horizon",
+      "timeline_label": "1-12 weeks",
+      "date": null,
+      "start": "2026-12-08",
+      "end": "2027-02-28",
+      "probability": 0.6,
+      "impact_score": 106.0,
+      "expected_impact": 63.6,
+      "event_PS": 27.8,
+      "event_AS": 10.6,
+      "n_vars": 5,
+      "affected_ids": "shipping_traffic_rate, logistic_cost_index, oil_export_volume, tanker_availability, market_sensitivity_index",
+      "rationale": "\"India supertanker among vessels attacked\"; tanker strikes and mine reports encourage rerouting"
+    }
+  ]
+}
